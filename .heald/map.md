@@ -1,0 +1,82 @@
+---
+type: map
+---
+
+# Repository Map
+
+- .eslintrc.json
+- .nvmrc
+- AGENTS.md
+- README.md
+- bun.lock
+- dist/ (27 files, 2468555 bytes)
+  - app-ads.txt
+  - assets/ (16 files, 860137 bytes)
+    - index-BkBwPdds.js
+    - index-DVYKmgkk.css
+    - itim-latin-400-normal-BIupJmNi.woff2
+    - itim-latin-400-normal-Ctmd8gNE.woff
+    - itim-latin-ext-400-normal-DfOkhDmG.woff
+    - itim-latin-ext-400-normal-ZDRlYXzj.woff2
+    - itim-thai-400-normal-C0PXx-HY.woff
+    - itim-thai-400-normal-DKy7VkUm.woff2
+    - itim-vietnamese-400-normal-FNHP2OlI.woff
+    - itim-vietnamese-400-normal-eIQO41Tw.woff2
+    - mirza-arabic-400-normal-CseG7Ja7.woff2
+    - mirza-arabic-400-normal-D33tm1nc.woff
+    - mirza-latin-400-normal-BwCsVls3.woff
+    - mirza-latin-400-normal-DC9rtXqy.woff2
+    - mirza-latin-ext-400-normal-BJ5KyXyE.woff
+    - mirza-latin-ext-400-normal-CuC8oFto.woff2
+  - index.html
+  - projects/ (3 files, 1409311 bytes)
+    - avina.png
+    - realim.png
+    - yapster.png
+  - resume.pdf
+  - robots.txt
+  - socials/ (4 files, 9145 bytes)
+    - Discord.png
+    - GitHub.png
+    - Gmail.png
+    - LinkedIn.png
+- index.html
+- netlify.toml
+- package-lock.json
+- package.json
+- public/ (10 files, 1607684 bytes)
+  - app-ads.txt
+  - projects/ (3 files, 1409311 bytes)
+    - avina.png
+    - realim.png
+    - yapster.png
+  - resume.pdf
+  - robots.txt
+  - socials/ (4 files, 9145 bytes)
+    - Discord.png
+    - GitHub.png
+    - Gmail.png
+    - LinkedIn.png
+- src/ (16 files, 69117 bytes)
+  - App.tsx
+  - app/ (5 files, 25572 bytes)
+    - favicon.ico
+    - globals.css
+    - layout.tsx
+    - loading.tsx
+    - page.tsx
+  - componants/ (8 files, 35854 bytes)
+    - SkillsOrbit.tsx
+    - breathingLines.tsx
+    - codeblock.tsx
+    - fonts/ (1 files, 241 bytes)
+      - fonts.tsx
+    - footer.tsx
+    - journey.tsx
+    - navbar.tsx
+    - projects.tsx
+  - main.tsx
+  - vite-env.d.ts
+- tsconfig.json
+- tsconfig.node.json
+- vite.config.ts

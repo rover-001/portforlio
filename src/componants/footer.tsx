@@ -1,14 +1,16 @@
 import { Box, Typography, Container, Divider, IconButton } from "@mui/material";
 import { itim } from "./fonts/fonts";
 import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaDiscord, FaEnvelope } from "react-icons/fa";
 
 const Marquee = () => {
   return (
     <Box
       sx={{
         width: "100%",
+        maxWidth: "100%",
         overflow: "hidden",
+        contain: "paint",
         background: "#FFD100",
         borderTop: "6px solid #000",
         borderBottom: "6px solid #000",
@@ -48,7 +50,7 @@ export default function Footer() {
       label: "GITHUB",
       icon: FaGithub,
       color: "#000",
-      url: "https://github.com/Parth3930",
+      url: "https://github.com/rover-001",
     },
     {
       label: "LINKEDIN",
@@ -56,7 +58,12 @@ export default function Footer() {
       color: "#0A66C2",
       url: "https://www.linkedin.com/in/itzparthsharma",
     },
-    { label: "TWITTER", icon: FaTwitter, color: "#1DA1F2", url: "#" },
+    {
+      label: "DISCORD",
+      icon: FaDiscord,
+      color: "#5865F2",
+      url: "https://discord.gg/sauHKcy2Zc",
+    },
     {
       label: "EMAIL",
       icon: FaEnvelope,
@@ -102,15 +109,16 @@ export default function Footer() {
             <Typography
               className={itim.className}
               sx={{
-                fontSize: "1.5rem",
+                fontSize: { xs: "1.2rem", md: "1.5rem" },
                 mb: 6,
                 fontWeight: 700,
                 maxWidth: "600px",
                 mx: "auto",
+                px: 2,
               }}
             >
-              Have a cool project in mind? Or just want to talk about Unreal
-              Engine 5? Slide into my DMs!
+              Always down to connect, bounce ideas around, chat about tech, or
+              just vibe and say hi. Drop a message anytime!
             </Typography>
 
             <Box

@@ -30,10 +30,18 @@ import {
   SiMui,
   SiFramer,
   SiOpenai,
+  SiWebassembly,
+  SiLinux,
+  SiTauri,
+  SiCplusplus,
 } from "react-icons/si";
 
 const skills = [
   { id: "rust", Icon: FaRust, color: "#DEA584" },
+  { id: "wasm", Icon: SiWebassembly, color: "#654FF0" },
+  { id: "linux", Icon: SiLinux, color: "#FCC624" },
+  { id: "tauri", Icon: SiTauri, color: "#24C8DB" },
+  { id: "cpp", Icon: SiCplusplus, color: "#00599C" },
   { id: "ts", Icon: SiTypescript, color: "#3178C6" },
   { id: "nextjs", Icon: SiNextdotjs, color: "#000000" },
   { id: "flutter", Icon: SiFlutter, color: "#02569B" },
@@ -73,11 +81,14 @@ export default function SkillsOrbit() {
         sx={{
           fontWeight: 900,
           display: "inline-block",
+          fontSize: { xs: "2rem", sm: "3rem", md: "3.75rem" },
           background: "#4ECDC4",
-          padding: "10px 30px",
+          padding: { xs: "8px 20px", sm: "10px 30px" },
           border: "5px solid #000",
-          boxShadow: "10px 10px 0px #000",
+          boxShadow: { xs: "6px 6px 0px #000", sm: "10px 10px 0px #000" },
           transform: "rotate(2deg)",
+          maxWidth: "calc(100vw - 32px)",
+          boxSizing: "border-box",
           mb: 8,
           color: "#000",
         }}

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#333" opacity="0.3" />
+    </pattern>
+  </defs>
+  <!-- Background -->
+  <rect width="800" height="450" fill="#121820" />
+  <rect width="800" height="450" fill="url(#grid)" />
+
+  <!-- Terminal Window -->
+  <g transform="translate(40, 35)">
+    <!-- Window Shadow -->
+    <rect x="12" y="12" width="720" height="360" rx="16" fill="#000" />
+    <!-- Window Frame -->
+    <rect x="0" y="0" width="720" height="360" rx="16" fill="#1a222d" stroke="#000" stroke-width="4" />
+    
+    <!-- Titlebar -->
+    <rect x="0" y="0" width="720" height="48" rx="16" fill="#24303f" stroke="#000" stroke-width="4" />
+    <rect x="0" y="32" width="720" height="16" fill="#24303f" />
+    <line x1="0" y1="48" x2="720" y2="48" stroke="#000" stroke-width="4" />
+    
+    <!-- Window Buttons -->
+    <circle cx="28" cy="24" r="8" fill="#FF5F56" stroke="#000" stroke-width="2" />
+    <circle cx="52" cy="24" r="8" fill="#FFBD2E" stroke="#000" stroke-width="2" />
+    <circle cx="76" cy="24" r="8" fill="#27C93F" stroke="#000" stroke-width="2" />
+    
+    <text x="360" y="30" fill="#a0aec0" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">load-balancer — L4/L7 Proxy in Rust</text>
+
+    <!-- Diagram / Content -->
+    <g transform="translate(40, 70)" font-family="monospace" font-size="14">
+      <!-- Client Box -->
+      <rect x="0" y="50" width="110" height="50" rx="8" fill="#FF6B6B" stroke="#000" stroke-width="3" />
+      <text x="55" y="80" fill="#000" font-weight="bold" text-anchor="middle">Clients</text>
+
+      <!-- Arrow -->
+      <line x1="110" y1="75" x2="160" y2="75" stroke="#4ECDC4" stroke-width="4" stroke-dasharray="6,4" />
+      <polygon points="160,70 172,75 160,80" fill="#4ECDC4" />
+
+      <!-- Reverse Proxy Box -->
+      <rect x="175" y="15" width="220" height="120" rx="12" fill="#2d3748" stroke="#4ECDC4" stroke-width="3" />
+      <text x="285" y="45" fill="#4ECDC4" font-weight="bold" font-size="15" text-anchor="middle">Reverse Proxy / LB</text>
+      <text x="285" y="70" fill="#fff" font-size="12" text-anchor="middle">TCP (L4) + HTTP (L7)</text>
+      <text x="285" y="92" fill="#ffd100" font-size="11" text-anchor="middle">Weighted RR • LeastConn</text>
+      <text x="285" y="112" fill="#a0aec0" font-size="11" text-anchor="middle">TLS • Token Bucket Rate Limit</text>
+
+      <!-- Upstream Lines -->
+      <line x1="395" y1="45" x2="455" y2="25" stroke="#ffd100" stroke-width="3" />
+      <polygon points="455,20 467,25 455,30" fill="#ffd100" />
+
+      <line x1="395" y1="75" x2="455" y2="75" stroke="#ffd100" stroke-width="3" />
+      <polygon points="455,70 467,75 455,80" fill="#ffd100" />
+
+      <line x1="395" y1="105" x2="455" y2="125" stroke="#ffd100" stroke-width="3" />
+      <polygon points="455,120 467,125 455,130" fill="#ffd100" />
+
+      <!-- Backends -->
+      <rect x="470" y="5" width="170" height="40" rx="8" fill="#1e293b" stroke="#000" stroke-width="2" />
+      <text x="555" y="30" fill="#27c93f" font-size="12" font-weight="bold" text-anchor="middle">● Backend 1 (wt: 3)</text>
+
+      <rect x="470" y="55" width="170" height="40" rx="8" fill="#1e293b" stroke="#000" stroke-width="2" />
+      <text x="555" y="80" fill="#27c93f" font-size="12" font-weight="bold" text-anchor="middle">● Backend 2 (wt: 1)</text>
+
+      <rect x="470" y="105" width="170" height="40" rx="8" fill="#1e293b" stroke="#000" stroke-width="2" />
+      <text x="555" y="130" fill="#27c93f" font-size="12" font-weight="bold" text-anchor="middle">● Backend 3 (wt: 2)</text>
+
+      <!-- Terminal output stats -->
+      <rect x="0" y="170" width="640" height="70" rx="8" fill="#0f141c" stroke="#000" stroke-width="2" />
+      <text x="20" y="195" fill="#4ecdc4">$ cargo run --example benchmark</text>
+      <text x="20" y="215" fill="#a0aec0">2,000 reqs / 20 workers | p50: 1.1ms | p99: 3.4ms | 51 tests passed ✓</text>
+    </g>
+  </g>
+</svg>

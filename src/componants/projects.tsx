@@ -10,73 +10,170 @@ import {
 import { Github, Zap } from "lucide-react";
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
 import { itim } from "./fonts/fonts";
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 
-const projects = [
+interface ProjectItem {
+  title: string;
+  description: string;
+  tech: string[];
+  image: string;
+  link?: string;
+  linkText?: string;
+  github?: string;
+  color: string;
+  tag: string;
+  category: string[];
+  fit?: "cover" | "contain";
+}
+
+const projects: ProjectItem[] = [
   {
     title: "HireCode",
     description:
-      "Live SaaS platform for technical hiring with interactive coding challenges, refactoring tasks, and real-time leaderboards. Multi-tenant PostgreSQL schema and REST API layer.",
-    tech: ["React", "TypeScript", "Node.js", "PostgreSQL"],
+      "Live SaaS platform for technical hiring with AI candidate ranking, interactive coding challenges, and refactoring tasks. Multi-tenant PostgreSQL schema and REST API layer.",
+    tech: ["Next.js", "TypeScript", "Node.js", "PostgreSQL"],
+    image: "/projects/hirecode.png",
     link: "https://hirecode.live/",
+    linkText: "CHECK IT OUT",
     color: "#45B7D1",
     tag: "LIVE SAAS",
+    category: ["saas"],
   },
   {
-    title: "Yapster",
+    title: "Heald",
     description:
-      "Social App with a production-grade backend in Rust (Axum) and a cross-platform mobile app in Flutter (Riverpod). Deployed to Azure with Kubernetes.",
-    tech: ["Rust", "Axum", "Flutter", "Kubernetes", "Azure", "CI/CD"],
-    link: "https://play.google.com/store/apps/details?id=com.yapster.avina",
-    color: "#FF6B6B",
-    tag: "MOBILE APP",
+      "Universal memory and rules engine CLI for AI coding agents published on Crates.io. Keeps Antigravity, Claude Code, Cursor, Hermes, and Codex reading from unified rules and budget-aware project memory.",
+    tech: ["Rust", "CLI", "Crates.io", "AI Agents", "Local-First"],
+    image: "/projects/heald.png",
+    link: "https://crates.io/crates/heald",
+    linkText: "CRATES.IO",
+    github: "https://github.com/rover-001/heald",
+    color: "#FFD100",
+    tag: "CRATES.IO",
+    category: ["systems", "ai"],
   },
   {
     title: "Threadloom",
     description:
-      "Full-stack Rust framework for building WASM-powered web apps. UI written with a JSX-like `view!` macro, fine-grained reactivity, and hot-reload dev server.",
-    tech: ["Rust", "WASM", "Actix", "Framework"],
+      "Full-stack Rust framework for building WASM web apps, desktop, and Android. Features fine-grained reactive signals, a JSX-like view! proc-macro, distaff CLI, and Vercel/Actix server runtimes.",
+    tech: ["Rust", "WASM", "Tokio", "Proc Macros", "Framework"],
+    image: "/projects/threadloom.png",
+    link: "https://distaff.vercel.app/",
+    linkText: "DOCS & DEMO",
+    github: "https://github.com/rover-001/threadloom",
     color: "#4ECDC4",
     tag: "FRAMEWORK",
+    category: ["systems"],
+  },
+  {
+    title: "PeerDraw",
+    description:
+      "Zero-server collaborative canvas. Share a link and start drawing with your team in real-time — no accounts, no setup, with gesture controls and low-latency WebRTC.",
+    tech: ["Astro", "WebRTC", "P2P", "TypeScript"],
+    image: "/projects/peerdraw.png",
+    link: "https://peerdraw.vercel.app/",
+    linkText: "LIVE APP",
+    github: "https://github.com/rover-001/Realim",
+    color: "#9B59B6",
+    tag: "P2P WEBRTC",
+    category: ["saas"],
   },
   {
     title: "Pern",
     description:
-      "Offline-first local AI desktop & mobile assistant. Runs GGUF models locally via embedded llama-server with zero external API calls and persistent memory.",
-    tech: ["Tauri", "React", "TypeScript", "Rust", "Tokio"],
-    color: "#FFD100",
-    tag: "AI ASSISTANT",
+      "Offline-first local AI desktop & mobile assistant running embedded Llama engines entirely on-device with zero cloud API keys, zero data leaks, and persistent memory.",
+    tech: ["Rust", "Tauri", "React", "llama.cpp", "GGUF"],
+    image: "/projects/pern.png",
+    link: "https://pern.iparthsharma.me/",
+    linkText: "LIVE SITE",
+    github: "https://github.com/rover-001/pern",
+    color: "#FFA07A",
+    tag: "LOCAL AI",
+    category: ["ai", "saas"],
   },
   {
-    title: "rust-claude-nano",
+    title: "Load Balancer",
     description:
-      "Full Rust reimplementation of Claude Code (~6,200 lines). Supports 10+ LLM providers via a trait-based system, MCP integration, and sub-agents.",
-    tech: ["Rust", "AI & Agents", "MCP", "LLM"],
-    color: "#e67e22",
+      "Production-grade Layer 4 (TCP) & Layer 7 (HTTP) reverse proxy and load balancer in Rust. Implements weighted round-robin, least connections, token-bucket rate limiting, TLS termination, and 51 integration tests.",
+    tech: ["Rust", "Tokio", "Networking", "TLS", "Concurrency"],
+    image: "/projects/load-balancer.svg",
+    github: "https://github.com/rover-001/load-balancer",
+    color: "#FF6B6B",
+    tag: "SYSTEMS & NETWORKING",
+    category: ["systems"],
+  },
+  {
+    title: "Yapster",
+    description:
+      "Social platform with a high-throughput backend in Rust (Axum) and a cross-platform mobile app in Flutter (Riverpod). Deployed to Azure with Kubernetes for auto-scaling.",
+    tech: ["Rust", "Axum", "Flutter", "Kubernetes", "Azure"],
+    image: "/projects/yapster.png",
+    link: "https://play.google.com/store/apps/details?id=com.yapster.avina",
+    linkText: "PLAY STORE",
+    color: "#FF85A1",
+    tag: "MOBILE APP",
+    category: ["saas"],
+    fit: "contain",
+  },
+  {
+    title: "Zen Lock",
+    description:
+      "Minimal, customizable lock screen plugin for Omarchy Linux (Hyprland / Quickshell). Features dynamic wallpaper blur, dimming transitions, and a custom CLI daemon.",
+    tech: ["QML", "Hyprland", "Linux", "Quickshell", "Shell"],
+    image: "/projects/zen-lock.png",
+    link: "https://omarchyplugins.com/plugin.html?id=zen.lock",
+    linkText: "MARKETPLACE",
+    github: "https://github.com/rover-001/zen-lock",
+    color: "#A8DADC",
+    tag: "MARKETPLACE",
+    category: ["linux"],
+  },
+  {
+    title: "Whimsy",
+    description:
+      "Playful desktop widget suite for Omarchy Linux with real-time PipeWire audio FFT visualizers, MPRIS vinyl/cassette music player, hardware telemetry daemons, and drag-and-drop customization.",
+    tech: ["QML", "Python", "PipeWire", "Quickshell", "Linux"],
+    image: "/projects/whimsy.png",
+    link: "https://omarchyplugins.com/plugin.html?id=whimsy",
+    linkText: "MARKETPLACE",
+    github: "https://github.com/rover-001/whimsy",
+    color: "#E0AAFF",
+    tag: "MARKETPLACE",
+    category: ["linux"],
+  },
+  {
+    title: "tokio-rs",
+    description:
+      "From-scratch asynchronous runtime in Rust. Features a custom event-loop executor, mio::Poll reactor for epoll/kqueue event demultiplexing, non-blocking TCP streams, and unsafe RawWaker vtables.",
+    tech: ["Rust", "MIO", "Async Runtime", "epoll", "Low-Level"],
+    image: "/projects/tokio-rs.svg",
+    github: "https://github.com/rover-001/tokio-rs",
+    color: "#F4A261",
     tag: "SYSTEMS RUST",
+    category: ["systems"],
   },
   {
     title: "recursive-thinking-mcp",
     description:
-      "Published MCP server that forces AI agents through a structured 5-phase reasoning loop, cutting token usage ~70% via compression.",
-    tech: ["MCP", "Node.js", "AI Agents"],
-    github: "https://github.com/Parth3930/recursive-thinking-mcp",
-    color: "#f1c40f",
+      "Published MCP server that forces AI agents through a structured 5-phase reasoning loop, cutting token usage ~70% via dynamic context compression.",
+    tech: ["MCP", "TypeScript", "Node.js", "AI Agents"],
+    image: "/projects/recursive-thinking-mcp.svg",
+    github: "https://github.com/rover-001/recursive-thinking-mcp",
+    color: "#F1C40F",
     tag: "NPM PACKAGE",
-  },
-  {
-    title: "Realm",
-    description:
-      "P2P serverless AR collaboration platform for real-time gamified interaction. Low-latency WebRTC communication with no central server required.",
-    tech: ["Astro", "WebRTC", "P2P", "AR"],
-    link: "https://realim.vercel.app/",
-    github: "https://github.com/Parth3930/Realim",
-    color: "#9b59b6",
-    tag: "EXPERIMENT",
+    category: ["ai"],
   },
 ];
 
-const ProjectCard = ({ project, index }: { project: any; index: number }) => {
+const categories = [
+  { id: "all", label: "ALL" },
+  { id: "systems", label: "SYSTEMS & RUST" },
+  { id: "ai", label: "AI & AGENTS" },
+  { id: "saas", label: "SAAS & APPS" },
+  { id: "linux", label: "LINUX & DESKTOP" },
+];
+
+const ProjectCard = ({ project, index }: { project: ProjectItem; index: number }) => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -84,11 +181,11 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
   // Smooth out the rotation values
   const springConfig = { damping: 20, stiffness: 200 };
   const rotateX = useSpring(
-    useTransform(y, [-100, 100], [10, -10]),
+    useTransform(y, [-100, 100], [6, -6]),
     springConfig,
   );
   const rotateY = useSpring(
-    useTransform(x, [-100, 100], [-10, 10]),
+    useTransform(x, [-100, 100], [-6, 6]),
     springConfig,
   );
 
@@ -98,7 +195,6 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
-    // Calculate distance from center (-100 to 100)
     const mouseX = ((event.clientX - centerX) / (rect.width / 2)) * 100;
     const mouseY = ((event.clientY - centerY) / (rect.height / 2)) * 100;
 
@@ -113,13 +209,12 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
+      transition={{ delay: index * 0.05 }}
       style={{ perspective: 1000, height: "100%" }}
     >
-      {/* Event listener on a stable container to prevent stuttering */}
       <Box
         ref={cardRef}
         onMouseMove={handleMouse}
@@ -128,11 +223,10 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
           height: "100%",
           cursor: "pointer",
           position: "relative",
-          // Invisible solid hit area to prevent stutter when the card rotates underneath
           "&::after": {
             content: '""',
             position: "absolute",
-            inset: -20,
+            inset: -15,
             zIndex: 0,
             background: "transparent",
           },
@@ -158,9 +252,9 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
               flexDirection: "column",
               overflow: "visible",
               position: "relative",
-              transition: "box-shadow 0.2s",
+              transition: "box-shadow 0.2s, transform 0.2s",
               "&:hover": {
-                boxShadow: "15px 15px 0px #000",
+                boxShadow: "14px 14px 0px #000",
               },
             }}
           >
@@ -168,27 +262,30 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
             <Box
               sx={{
                 position: "absolute",
-                top: -15,
-                right: -10,
+                top: -14,
+                right: -8,
                 bgcolor: "#000",
                 color: "#FFF",
                 px: 2,
                 py: 0.5,
-                borderRadius: "5px",
+                borderRadius: "6px",
                 zIndex: 10,
-                transform: "rotate(5deg)",
+                transform: "rotate(4deg)",
                 fontWeight: 900,
                 fontSize: "0.8rem",
                 border: "2px solid #FFF",
+                boxShadow: "2px 2px 0px rgba(0,0,0,0.4)",
               }}
             >
               {project.tag}
             </Box>
 
+            {/* Responsive 16:9 Image Container */}
             <Box
               sx={{
-                height: 120,
-                background: project.color,
+                width: "100%",
+                aspectRatio: "16 / 9",
+                background: project.fit === "contain" ? "#0E1318" : project.color,
                 borderBottom: "4px solid #000",
                 borderTopLeftRadius: "16px",
                 borderTopRightRadius: "16px",
@@ -200,35 +297,27 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
               }}
             >
               <Box
+                component="img"
+                src={project.image}
+                alt={project.title}
+                loading="lazy"
                 sx={{
-                  position: "absolute",
-                  width: "200%",
-                  height: "200%",
-                  opacity: 0.1,
-                  backgroundImage: "radial-gradient(#000 20%, transparent 20%)",
-                  backgroundSize: "10px 10px",
+                  width: "100%",
+                  height: "100%",
+                  objectFit: project.fit === "contain" ? "contain" : "cover",
+                  objectPosition: "top center",
+                  p: project.fit === "contain" ? 1.5 : 0,
+                  transition: "transform 0.35s ease",
+                  "&:hover": {
+                    transform: project.fit === "contain" ? "scale(1.02)" : "scale(1.04)",
+                  },
                 }}
               />
-              <Typography
-                className={itim.className}
-                variant="h3"
-                sx={{
-                  fontWeight: 900,
-                  color: "#000",
-                  transform: "rotate(-2deg)",
-                  zIndex: 1,
-                  fontSize: { xs: "2rem", md: "2.5rem" },
-                  textAlign: "center",
-                  px: 1,
-                }}
-              >
-                {project.title}
-              </Typography>
             </Box>
 
             <CardContent
               sx={{
-                p: 3,
+                p: { xs: 2.5, md: 3 },
                 flexGrow: 1,
                 display: "flex",
                 flexDirection: "column",
@@ -236,12 +325,25 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
             >
               <Typography
                 className={itim.className}
+                variant="h4"
                 sx={{
+                  fontWeight: 900,
                   color: "#000",
+                  mb: 1.5,
+                  fontSize: { xs: "1.6rem", md: "1.85rem" },
+                }}
+              >
+                {project.title}
+              </Typography>
+
+              <Typography
+                className={itim.className}
+                sx={{
+                  color: "#222",
                   mb: 3,
                   fontWeight: 700,
-                  fontSize: "1.1rem",
-                  lineHeight: 1.3,
+                  fontSize: "1.05rem",
+                  lineHeight: 1.35,
                 }}
               >
                 {project.description}
@@ -249,7 +351,7 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
 
               <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mb: 4 }}>
                 {project.tech.map((tech: string, i: number) => (
-                  <motion.div key={i} whileHover={{ scale: 1.1, rotate: 5 }}>
+                  <motion.div key={i} whileHover={{ scale: 1.08, rotate: 4 }}>
                     <Chip
                       label={tech}
                       size="small"
@@ -281,7 +383,7 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
                     boxShadow: "6px 6px 0px #000",
                     fontWeight: 900,
                     borderRadius: "12px",
-                    fontSize: "1rem",
+                    fontSize: "0.95rem",
                     "&:hover": {
                       bgcolor: project.color,
                       boxShadow: "2px 2px 0px #000",
@@ -289,13 +391,23 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
                     },
                   }}
                 >
-                  CHECK IT OUT <Zap size={18} style={{ marginLeft: 8 }} />
+                  {project.link ? (
+                    <>
+                      {project.linkText || "CHECK IT OUT"}{" "}
+                      <Zap size={18} style={{ marginLeft: 8 }} />
+                    </>
+                  ) : (
+                    <>
+                      VIEW CODE <Github size={18} style={{ marginLeft: 8 }} />
+                    </>
+                  )}
                 </Button>
-                {project.github && (
+                {project.github && project.link && (
                   <IconButton
                     component="a"
                     href={project.github}
                     target="_blank"
+                    aria-label={`View ${project.title} on GitHub`}
                     sx={{
                       border: "4px solid #000",
                       boxShadow: "6px 6px 0px #000",
@@ -321,10 +433,17 @@ const ProjectCard = ({ project, index }: { project: any; index: number }) => {
 };
 
 const Projects = () => {
+  const [activeCategory, setActiveCategory] = useState("all");
+
+  const filteredProjects =
+    activeCategory === "all"
+      ? projects
+      : projects.filter((p) => p.category.includes(activeCategory));
+
   return (
     <Box
       id="projects"
-      sx={{ py: 15, px: { xs: 3, md: 10 }, position: "relative" }}
+      sx={{ py: 12, px: { xs: 2.5, md: 8, lg: 12 }, position: "relative" }}
     >
       {/* Background decoration */}
       <Box
@@ -338,7 +457,7 @@ const Projects = () => {
         }}
       />
 
-      <Box sx={{ textAlign: "center", mb: 10 }}>
+      <Box sx={{ textAlign: "center", mb: 6 }}>
         <motion.div
           initial={{ scale: 0.5, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
@@ -357,54 +476,86 @@ const Projects = () => {
               boxShadow: "12px 12px 0px #000",
               transform: "rotate(-2deg)",
               fontSize: { xs: "2.5rem", md: "4rem" },
-              mb: 2,
+              mb: 3,
             }}
           >
             EPIC PROJECTS 🚀
           </Typography>
         </motion.div>
+
+        {/* Category Filter Chips */}
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            flexWrap: "wrap",
+            gap: 1.5,
+            mt: 2,
+          }}
+        >
+          {categories.map((cat) => {
+            const isSelected = activeCategory === cat.id;
+            return (
+              <Box
+                component={motion.button}
+                key={cat.id}
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => setActiveCategory(cat.id)}
+                sx={{
+                  cursor: "pointer",
+                  fontFamily: "Itim",
+                  fontSize: { xs: "0.85rem", md: "1rem" },
+                  fontWeight: 900,
+                  px: { xs: 2, md: 3 },
+                  py: 1,
+                  borderRadius: "10px",
+                  border: "3px solid #000",
+                  bgcolor: isSelected ? "#000" : "#FFF",
+                  color: isSelected ? "#FFF" : "#000",
+                  boxShadow: isSelected
+                    ? "4px 4px 0px #FFD100"
+                    : "4px 4px 0px #000",
+                  transform: isSelected ? "rotate(-1deg)" : "none",
+                  transition: "background-color 0.15s, color 0.15s",
+                  outline: "none",
+                }}
+              >
+                {cat.label}
+              </Box>
+            );
+          })}
+        </Box>
       </Box>
 
-      {/* ✅ Masonry-style alternating grid — width only, uniform height */}
+      {/* ✅ Balanced, responsive 2-column grid */}
       <Box
         sx={{
           display: "grid",
-          // 5-column base grid: cards span 3 or 2 columns to alternate wide/narrow
           gridTemplateColumns: {
             xs: "1fr",
-            sm: "repeat(5, 1fr)",
+            md: "repeat(2, 1fr)",
           },
           gap: { xs: 4, md: 6 },
           alignItems: "stretch",
+          maxWidth: "1400px",
+          mx: "auto",
         }}
       >
-        {projects.map((project, idx) => {
-          const row = Math.floor(idx / 2);
-          const isFirst = idx % 2 === 0;
-
-          return (
-            <Box
-              key={idx}
-              sx={{
-                gridColumn: {
-                  xs: "1 / -1",
-                  sm: isFirst
-                    ? "1 / span " + (row % 2 === 0 ? 3 : 2)
-                    : row % 2 === 0
-                      ? "4 / span 2"
-                      : "3 / span 3",
-                },
-                transition: "transform 0.35s cubic-bezier(.4,2,.6,1)",
-                "&:hover": {
-                  zIndex: 2,
-                  transform: "scale(1.03) rotate(-1deg)",
-                },
-              }}
-            >
-              <ProjectCard project={project} index={idx} />
-            </Box>
-          );
-        })}
+        {filteredProjects.map((project, idx) => (
+          <Box
+            key={project.title}
+            sx={{
+              transition: "transform 0.3s cubic-bezier(.4,2,.6,1)",
+              "&:hover": {
+                zIndex: 2,
+                transform: "scale(1.02) rotate(-0.5deg)",
+              },
+            }}
+          >
+            <ProjectCard project={project} index={idx} />
+          </Box>
+        ))}
       </Box>
     </Box>
   );

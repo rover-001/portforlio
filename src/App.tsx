@@ -42,7 +42,7 @@ export default function App() {
     {
       id: "github",
       Icon: FaGithub,
-      url: "https://github.com/Parth3930",
+      url: "https://github.com/rover-001",
       color: "#000",
     },
     {
@@ -66,8 +66,9 @@ export default function App() {
   ];
 
   const aboutRef = useRef<HTMLDivElement>(null);
-  const skillsRef = useRef<HTMLDivElement>(null);
   const projectsRef = useRef<HTMLDivElement>(null);
+  const skillsRef = useRef<HTMLDivElement>(null);
+  const storyRef = useRef<HTMLDivElement>(null);
 
   const scrollToElement = (ref: RefObject<HTMLDivElement | null>) => {
     ref.current?.scrollIntoView({ behavior: "smooth" });
@@ -81,8 +82,9 @@ export default function App() {
     >
       <Nav
         aboutRef={aboutRef}
-        skillsRef={skillsRef}
         projectsRef={projectsRef}
+        skillsRef={skillsRef}
+        storyRef={storyRef}
       />
 
       {/* Hero Section */}
@@ -200,14 +202,14 @@ export default function App() {
         </motion.div>
       </Box>
 
+      {/* Journey / Story Section */}
+      <Box sx={{ mt: 10 }} ref={storyRef}>
+        <Journey />
+      </Box>
+
       {/* Skills Section */}
       <Box sx={{ mt: 10 }} ref={skillsRef}>
         <SkillsOrbit />
-      </Box>
-
-      {/* Journey Section */}
-      <Box sx={{ mt: 10 }}>
-        <Journey />
       </Box>
 
       {/* Projects Section */}

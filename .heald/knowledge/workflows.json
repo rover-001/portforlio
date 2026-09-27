@@ -1,0 +1,30 @@
+[
+  {
+    "feature": "Core Application Logic",
+    "files": [
+      "src/App.tsx",
+      "src/componants/SkillsOrbit.tsx",
+      "src/componants/footer.tsx",
+      "src/componants/journey.tsx",
+      "src/componants/navbar.tsx",
+      "src/componants/projects.tsx"
+    ],
+    "symbols": [],
+    "guidance": "Audited all GitHub repos for rover-001. Added top worthy projects (Heald, Threadloom, Load Balancer, Zen Lock, Whimsy, tokio-rs), incorporated real project screenshots and architectural banners, removed rust-claude-nano and excluded stella/clenzer per instructions, integrated interactive category filters, repositioned Story right under Hero to create a natural personal narrative, updated Skills with WASM/Linux/Tauri/C++, and corrected all GitHub links from Parth3930 to rover-001.",
+    "updated_at": "2026-09-27T07:10:59.369602642+00:00"
+  },
+  {
+    "feature": "Core Application Logic",
+    "files": [
+      "src/App.tsx",
+      "src/componants/SkillsOrbit.tsx",
+      "src/componants/footer.tsx",
+      "src/componants/journey.tsx",
+      "src/componants/navbar.tsx",
+      "src/componants/projects.tsx"
+    ],
+    "symbols": [],
+    "guidance": "Updated Threadloom project card to high-fidelity SVG graphic, resolved mobile top navbar right-edge overflow and horizontal page scroll, and updated the footer 'Let's Chat' section with friendly tech/community copy and active Discord and social links.",
+    "updated_at": "2026-09-27T07:27:54.383105824+00:00"
+  }
+]

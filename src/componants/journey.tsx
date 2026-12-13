@@ -20,7 +20,7 @@ const milestones = [
     year: "2026",
     title: "SYSTEMS & OPEN SOURCE",
     description:
-      "Published Heald on Crates.io for cross-agent memory, built Threadloom (full-stack Rust WASM framework), and released desktop plugins on the Omarchy Linux Marketplace.",
+      "Built Anarc (keyboard-first Rust/GPUI Linux browser), GPU Mesh (transparent Vulkan remoting), Checkmate & Heald (AI agent tooling on Crates.io), Threadloom, and shipped Lumania Shell & Voxel on the Omarchy Linux Marketplace.",
     color: "#FFD100",
   },
   {

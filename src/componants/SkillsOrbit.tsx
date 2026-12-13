@@ -29,12 +29,12 @@ import {
   SiExpress,
   SiMui,
   SiFramer,
-  SiOpenai,
   SiWebassembly,
   SiLinux,
   SiTauri,
   SiCplusplus,
 } from "react-icons/si";
+import { RiOpenaiFill } from "react-icons/ri";
 
 const skills = [
   { id: "rust", Icon: FaRust, color: "#DEA584" },
@@ -66,7 +66,7 @@ const skills = [
   { id: "tailwind", Icon: SiTailwindcss, color: "#06B6D4" },
   { id: "js", Icon: FaJs, color: "#F7DF1E" },
   { id: "python", Icon: FaPython, color: "#3776AB" },
-  { id: "openai", Icon: SiOpenai, color: "#412991" },
+  { id: "openai", Icon: RiOpenaiFill, color: "#412991" },
 ];
 
 export default function SkillsOrbit() {

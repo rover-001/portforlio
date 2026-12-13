@@ -18,7 +18,7 @@ export default function App() {
   const metaTags = {
     title: "Parth Sharma - Cool Portfolio",
     description:
-      "Co-founder & CTO Yapster & HireCode. Building live SaaS platforms and high-performance backends.",
+      "Co-founder & CTO at Yapster & HireCode. Building Anarc (Rust/GPUI Linux browser), live SaaS platforms, and high-performance systems & AI tooling.",
   };
 
   useEffect(() => {
@@ -134,7 +134,7 @@ export default function App() {
             transform: "rotate(1deg)",
           }}
         >
-          Co-founder & CTO at Yapster & HireCode. Building a live SaaS platform for technical hiring and architecting high-performance backends.
+          Co-founder &amp; CTO at Yapster &amp; HireCode. Building Anarc (Rust/GPUI Linux browser), live SaaS platforms, and high-performance systems &amp; AI tooling.
         </Typography>
 
         <Box sx={{ display: "flex", gap: 3, mt: 4 }}>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <pattern id="grid-lazy" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#4ecdc4" opacity="0.18" />
+    </pattern>
+  </defs>
+  <!-- Background -->
+  <rect width="800" height="450" fill="#10181a" />
+  <rect width="800" height="450" fill="url(#grid-lazy)" />
+
+  <!-- Terminal Window -->
+  <g transform="translate(40, 35)">
+    <rect x="12" y="12" width="720" height="360" rx="16" fill="#000" />
+    <rect x="0" y="0" width="720" height="360" rx="16" fill="#162226" stroke="#000" stroke-width="4" />
+
+    <!-- Titlebar -->
+    <rect x="0" y="0" width="720" height="48" rx="16" fill="#203238" stroke="#000" stroke-width="4" />
+    <rect x="0" y="32" width="720" height="16" fill="#203238" />
+    <line x1="0" y1="48" x2="720" y2="48" stroke="#000" stroke-width="4" />
+
+    <circle cx="28" cy="24" r="8" fill="#FF5F56" stroke="#000" stroke-width="2" />
+    <circle cx="52" cy="24" r="8" fill="#FFBD2E" stroke="#000" stroke-width="2" />
+    <circle cx="76" cy="24" r="8" fill="#27C93F" stroke="#000" stroke-width="2" />
+
+    <text x="370" y="30" fill="#4ecdc4" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">lazy-mcp — npx for MCP Servers (Rust / Crates.io)</text>
+
+    <g transform="translate(30, 70)" font-family="monospace">
+      <!-- AI Agent -->
+      <rect x="0" y="30" width="150" height="90" rx="10" fill="#4ecdc4" stroke="#000" stroke-width="3" />
+      <text x="75" y="66" fill="#000" font-weight="bold" font-size="15" text-anchor="middle">AI Agent</text>
+      <text x="75" y="90" fill="#000" font-size="11" text-anchor="middle">Slim Context</text>
+
+      <!-- Arrow -->
+      <line x1="150" y1="75" x2="210" y2="75" stroke="#ffd100" stroke-width="3" />
+      <polygon points="210,70 222,75 210,80" fill="#ffd100" />
+
+      <!-- Proxy -->
+      <rect x="225" y="15" width="210" height="120" rx="10" fill="#1e2f35" stroke="#ffd100" stroke-width="3" />
+      <text x="330" y="45" fill="#ffd100" font-weight="bold" font-size="14" text-anchor="middle">lazy-mcp-proxy</text>
+      <text x="330" y="70" fill="#fff" font-size="11" text-anchor="middle">Single Rust Binary</text>
+      <text x="330" y="92" fill="#4ecdc4" font-size="11" text-anchor="middle">On-Demand Tool Loading</text>
+      <text x="330" y="114" fill="#a0aec0" font-size="10" text-anchor="middle">Zero Idle Context Bloat</text>
+
+      <!-- Arrows to servers -->
+      <line x1="435" y1="40" x2="485" y2="25" stroke="#27c93f" stroke-width="3" />
+      <polygon points="485,20 497,25 485,30" fill="#27c93f" />
+
+      <line x1="435" y1="75" x2="485" y2="75" stroke="#64748b" stroke-width="2" stroke-dasharray="4,4" />
+      <line x1="435" y1="110" x2="485" y2="125" stroke="#64748b" stroke-width="2" stroke-dasharray="4,4" />
+
+      <!-- MCP Catalog -->
+      <rect x="500" y="5" width="160" height="38" rx="8" fill="#12211b" stroke="#27c93f" stroke-width="2.5" />
+      <text x="580" y="29" fill="#27c93f" font-size="12" font-weight="bold" text-anchor="middle">● Playwright (ACTIVE)</text>
+
+      <rect x="500" y="55" width="160" height="38" rx="8" fill="#182226" stroke="#475569" stroke-width="2" />
+      <text x="580" y="79" fill="#94a3b8" font-size="12" text-anchor="middle">○ Supabase (IDLE)</text>
+
+      <rect x="500" y="105" width="160" height="38" rx="8" fill="#182226" stroke="#475569" stroke-width="2" />
+      <text x="580" y="129" fill="#94a3b8" font-size="12" text-anchor="middle">○ Sentry (IDLE)</text>
+
+      <!-- Terminal footer -->
+      <rect x="0" y="170" width="660" height="75" rx="8" fill="#0d1417" stroke="#000" stroke-width="2" />
+      <text x="18" y="196" fill="#4ecdc4" font-size="13">$ cargo install lazy-mcp-proxy</text>
+      <text x="18" y="218" fill="#27c93f" font-size="12">✓ Catalog installed once — pay context cost only for tools you load</text>
+      <text x="18" y="236" fill="#a0aec0" font-size="11">Published on Crates.io • Built in Rust for fast agent workflows</text>
+    </g>
+  </g>
+</svg>

@@ -28,6 +28,17 @@ interface ProjectItem {
 
 const projects: ProjectItem[] = [
   {
+    title: "Anarc",
+    description:
+      "AI-native, keyboard-first Linux browser built in Rust with Zed's GPUI Kit and Chromium Embedded Framework (CEF). Combines Arc-style Spaces, pinned apps, and split views with a built-in multi-agent workspace, unified Ask Anarc bar, Content Shield, and WASM plugins.",
+    tech: ["Rust", "GPUI", "CEF", "AI Agents", "Linux"],
+    image: "/projects/anarc.svg",
+    github: "https://github.com/rover-001/anarc",
+    color: "#536DFE",
+    tag: "AI BROWSER",
+    category: ["systems", "ai", "linux"],
+  },
+  {
     title: "HireCode",
     description:
       "Live SaaS platform for technical hiring with AI candidate ranking, interactive coding challenges, and refactoring tasks. Multi-tenant PostgreSQL schema and REST API layer.",
@@ -40,10 +51,34 @@ const projects: ProjectItem[] = [
     category: ["saas"],
   },
   {
+    title: "Lumania Shell",
+    description:
+      "Full desktop shell for Omarchy / Hyprland built with Quickshell and Rust helpers. Replaces the status bar with a sleek screen frame, Dynamic Island, and pop-out panels for media, notifications, launcher, wallpapers, workspaces, and quick settings.",
+    tech: ["QML", "Quickshell", "Hyprland", "Rust", "Wayland"],
+    image: "/projects/lumania-shell.png",
+    link: "https://omarchyplugins.com/plugin.html?id=lumania.island",
+    linkText: "MARKETPLACE",
+    github: "https://github.com/rover-001/lumania-shell",
+    color: "#58E1FF",
+    tag: "MARKETPLACE",
+    category: ["linux"],
+  },
+  {
+    title: "GPU Mesh (rgpu)",
+    description:
+      "High-performance remote GPU engine and Khronos-compliant transparent Vulkan remoting ICD in Rust. Exposes remote physical GPUs across LAN as native Vulkan devices with sub-second batched asset loading and 64KB xxh3 dirty-chunk sync.",
+    tech: ["Rust", "Vulkan", "ICD", "Networking", "Distributed"],
+    image: "/projects/gpu-mesh.svg",
+    github: "https://github.com/rover-001/gpu-mesh",
+    color: "#C77DFF",
+    tag: "VULKAN & RUST",
+    category: ["systems"],
+  },
+  {
     title: "Heald",
     description:
       "Universal memory and rules engine CLI for AI coding agents published on Crates.io. Keeps Antigravity, Claude Code, Cursor, Hermes, and Codex reading from unified rules and budget-aware project memory.",
-    tech: ["Rust", "CLI", "Crates.io", "AI Agents", "Local-First"],
+    tech: ["Rust", "CLI", "Crates.io", "MCP", "AI Agents"],
     image: "/projects/heald.png",
     link: "https://crates.io/crates/heald",
     linkText: "CRATES.IO",
@@ -51,6 +86,18 @@ const projects: ProjectItem[] = [
     color: "#FFD100",
     tag: "CRATES.IO",
     category: ["systems", "ai"],
+  },
+  {
+    title: "Checkmate",
+    description:
+      "Goal-driven mode for AI coding agents (Claude Code, Cursor, Codex, OpenCode) with zero dependencies and 101 passing tests. Eliminates filler and drives agents to reach the user's win condition in the fewest moves and lowest token count.",
+    tech: ["JavaScript", "Node.js", "AI Agents", "Claude Code", "Zero-Deps"],
+    image: "/projects/checkmate.svg",
+    github: "https://github.com/rover-001/checkmate",
+    color: "#7BF1A8",
+    tag: "AI AGENT MODE",
+    category: ["ai"],
+    fit: "contain",
   },
   {
     title: "Threadloom",
@@ -64,6 +111,30 @@ const projects: ProjectItem[] = [
     color: "#4ECDC4",
     tag: "FRAMEWORK",
     category: ["systems"],
+  },
+  {
+    title: "Voxel",
+    description:
+      "Interactive 3D isometric voxel diorama sandbox & living world builder for Omarchy / Hyprland desktops. Features snappable modular blocks, autonomous wandering wildlife AI, drifting blossom particles, and a floating 3D clock.",
+    tech: ["QML", "Quickshell", "Hyprland", "3D Isometric", "Linux"],
+    image: "/projects/voxel.png",
+    link: "https://omarchyplugins.com/plugin.html?id=voxel",
+    linkText: "MARKETPLACE",
+    github: "https://github.com/rover-001/voxel",
+    color: "#95D5B2",
+    tag: "MARKETPLACE",
+    category: ["linux"],
+  },
+  {
+    title: "Gather",
+    description:
+      "Decentralized, zero-friction event media capture and live camera wall platform. Guests scan a QR to shoot asynchronously with zero install, backed by a Fastify server, sub-8ms Canvas wall, WebRTC offline P2P mesh, and React Native Expo app.",
+    tech: ["TypeScript", "Fastify", "WebRTC", "React Native", "P2P"],
+    image: "/projects/gather.svg",
+    github: "https://github.com/rover-001/Gather",
+    color: "#FF9F1C",
+    tag: "P2P MEDIA",
+    category: ["saas"],
   },
   {
     title: "PeerDraw",
@@ -151,6 +222,19 @@ const projects: ProjectItem[] = [
     color: "#F4A261",
     tag: "SYSTEMS RUST",
     category: ["systems"],
+  },
+  {
+    title: "lazy-mcp",
+    description:
+      "\"npx for MCP servers\" written in Rust and published on Crates.io. Install your full MCP server catalog once and pay context token cost only for the tools your AI agent actually loads on demand.",
+    tech: ["Rust", "MCP", "Crates.io", "CLI", "AI Agents"],
+    image: "/projects/lazy-mcp.svg",
+    link: "https://crates.io/crates/lazy-mcp-proxy",
+    linkText: "CRATES.IO",
+    github: "https://github.com/rover-001/lazy-mcp",
+    color: "#4ECDC4",
+    tag: "CRATES.IO",
+    category: ["systems", "ai"],
   },
   {
     title: "recursive-thinking-mcp",

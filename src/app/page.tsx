@@ -29,7 +29,7 @@ export default function Home() {
     {
       id: "github",
       Icon: FaGithub,
-      url: "https://github.com/Parth3930",
+      url: "https://github.com/rover-001",
       color: "#000",
     },
     {

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Parth Sharma">
+  <rect width="64" height="64" rx="14" fill="#000000" />
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="12.75" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5" />
+  <!-- Geometric P -->
+  <path
+    fill="#ffffff"
+    fill-rule="evenodd"
+    d="M11.5 17.5 H22.8 C28.6 17.5 31.6 20.8 31.6 25.9 C31.6 31.0 28.6 34.3 22.8 34.3 H17.5 V46.5 H11.5 Z M17.5 22.7 V29.1 H22.1 C24.5 29.1 25.7 27.9 25.7 25.9 C25.7 23.9 24.5 22.7 22.1 22.7 Z"
+  />
+  <!-- Geometric S -->
+  <path
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="5.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d="M49.6 23.5 C48.4 20.9 46.0 19.8 42.9 19.8 C38.7 19.8 35.8 21.8 35.8 24.9 C35.8 28.2 38.4 29.8 43.1 31.1 C48.0 32.4 50.8 34.1 50.8 38.1 C50.8 42.0 47.5 44.3 42.8 44.3 C38.8 44.3 36.1 42.8 34.9 40.0"
+  />
+</svg>

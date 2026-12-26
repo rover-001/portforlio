@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#070709"/>
+  <g fill="#ffffff" fill-opacity="0.12">
+    <circle cx="120" cy="120" r="1.5"/><circle cx="240" cy="120" r="1.5"/><circle cx="360" cy="120" r="1.5"/><circle cx="480" cy="120" r="1.5"/><circle cx="600" cy="120" r="1.5"/><circle cx="720" cy="120" r="1.5"/><circle cx="840" cy="120" r="1.5"/><circle cx="960" cy="120" r="1.5"/><circle cx="1080" cy="120" r="1.5"/>
+    <circle cx="120" cy="240" r="1.5"/><circle cx="240" cy="240" r="1.5"/><circle cx="360" cy="240" r="1.5"/><circle cx="480" cy="240" r="1.5"/><circle cx="600" cy="240" r="1.5"/><circle cx="720" cy="240" r="1.5"/><circle cx="840" cy="240" r="1.5"/><circle cx="960" cy="240" r="1.5"/><circle cx="1080" cy="240" r="1.5"/>
+    <circle cx="120" cy="360" r="1.5"/><circle cx="240" cy="360" r="1.5"/><circle cx="360" cy="360" r="1.5"/><circle cx="480" cy="360" r="1.5"/><circle cx="600" cy="360" r="1.5"/><circle cx="720" cy="360" r="1.5"/><circle cx="840" cy="360" r="1.5"/><circle cx="960" cy="360" r="1.5"/><circle cx="1080" cy="360" r="1.5"/>
+    <circle cx="120" cy="480" r="1.5"/><circle cx="240" cy="480" r="1.5"/><circle cx="360" cy="480" r="1.5"/><circle cx="480" cy="480" r="1.5"/><circle cx="600" cy="480" r="1.5"/><circle cx="720" cy="480" r="1.5"/><circle cx="840" cy="480" r="1.5"/><circle cx="960" cy="480" r="1.5"/><circle cx="1080" cy="480" r="1.5"/>
+    <circle cx="120" cy="600" r="1.5"/><circle cx="240" cy="600" r="1.5"/><circle cx="360" cy="600" r="1.5"/><circle cx="480" cy="600" r="1.5"/><circle cx="600" cy="600" r="1.5"/><circle cx="720" cy="600" r="1.5"/><circle cx="840" cy="600" r="1.5"/><circle cx="960" cy="600" r="1.5"/><circle cx="1080" cy="600" r="1.5"/>
+  </g>
+  <text x="96" y="128" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" letter-spacing="2">P2P WEBRTC · ZERO SERVER</text>
+  <text x="96" y="190" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.5">PeerDraw</text>
+  <path d="M210 470 C 310 290, 490 280, 560 410 S 810 560, 960 320" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M260 510 C 390 420, 620 260, 860 450" fill="none" stroke="#a1a1aa" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="10 10"/>
+  <rect x="650" y="250" width="210" height="118" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1.5"/>
+  <g transform="translate(556,406)">
+    <polygon points="0,0 2,22 9,16 17,22 19,19 12,13 20,10" fill="#ffffff"/>
+    <text x="26" y="24" fill="#d4d4d8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">peer_a</text>
+  </g>
+  <g transform="translate(954,314)">
+    <polygon points="0,0 2,22 9,16 17,22 19,19 12,13 20,10" fill="#a1a1aa"/>
+    <text x="26" y="24" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">peer_b</text>
+  </g>
+  <text x="96" y="652" fill="#52525b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">direct peer-to-peer stroke sync · no accounts</text>
+</svg>

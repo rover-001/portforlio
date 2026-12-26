@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#070709"/>
+  <g opacity="0.05" stroke="#ffffff" stroke-width="1">
+    <path d="M0 150h1200M0 300h1200M0 450h1200M0 600h1200M240 0v750M480 0v750M720 0v750M960 0v750"/>
+  </g>
+  <rect x="84" y="88" width="1032" height="574" rx="18" fill="#0c0c0f" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="132" y="156" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" letter-spacing="2">STARTUP · CO-FOUNDER &amp; CTO</text>
+  <text x="132" y="218" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.5">Yapster</text>
+  <text x="132" y="256" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="20">Rust (Axum) backend · Flutter mobile · Azure Kubernetes</text>
+  <rect x="132" y="324" width="260" height="190" rx="14" fill="#111115" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="164" y="370" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">CLIENT</text>
+  <text x="164" y="418" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600">Flutter App</text>
+  <text x="164" y="454" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">Google Play Live</text>
+  <text x="164" y="482" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13">Riverpod · WS</text>
+  <line x1="392" y1="419" x2="470" y2="419" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="470,419 460,413 460,425" fill="#ffffff" fill-opacity="0.6"/>
+  <rect x="470" y="324" width="260" height="190" rx="14" fill="#16161b" stroke="#ffffff" stroke-opacity="0.28"/>
+  <text x="502" y="370" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">API CORE</text>
+  <text x="502" y="418" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600">Rust · Axum</text>
+  <text x="502" y="454" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">Async Tokio I/O</text>
+  <text x="502" y="482" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13">JWT · Low Latency</text>
+  <line x1="730" y1="419" x2="808" y2="419" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="808,419 798,413 798,425" fill="#ffffff" fill-opacity="0.6"/>
+  <rect x="808" y="324" width="260" height="190" rx="14" fill="#111115" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="840" y="370" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">INFRA</text>
+  <text x="840" y="418" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600">Azure AKS</text>
+  <text x="840" y="454" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14">Auto-Scaling Pods</text>
+  <text x="840" y="482" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13">PostgreSQL · Redis</text>
+  <text x="132" y="596" fill="#52525b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">com.yapster.avina · production architecture</text>
+</svg>

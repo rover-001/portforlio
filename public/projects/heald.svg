@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#070709"/>
+  <g opacity="0.05" stroke="#ffffff" stroke-width="1">
+    <path d="M0 150h1200M0 300h1200M0 450h1200M0 600h1200M240 0v750M480 0v750M720 0v750M960 0v750"/>
+  </g>
+  <rect x="84" y="88" width="1032" height="574" rx="18" fill="#0c0c0f" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="132" y="164" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" letter-spacing="2">CRATES.IO · AI AGENT MEMORY</text>
+  <text x="132" y="236" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="700" letter-spacing="-2">heald</text>
+  <text x="132" y="278" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="22">One memory. Every coding agent.</text>
+  <rect x="132" y="330" width="400" height="62" rx="10" fill="#111115" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+  <text x="160" y="367" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="18">$</text>
+  <text x="184" y="367" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, monospace" font-size="18">cargo install heald</text>
+  <text x="132" y="454" fill="#52525b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">Claude Code · Cursor · Codex · Antigravity</text>
+  <text x="132" y="486" fill="#71717a" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">BM25 ranking · budget-aware context · MCP server</text>
+  <rect x="612" y="200" width="456" height="350" rx="14" fill="#09090c" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+  <circle cx="644" cy="232" r="5" fill="#3f3f46"/>
+  <circle cx="662" cy="232" r="5" fill="#3f3f46"/>
+  <circle cx="680" cy="232" r="5" fill="#3f3f46"/>
+  <line x1="612" y1="258" x2="1068" y2="258" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <g font-family="ui-monospace, SFMono-Regular, monospace" font-size="17">
+    <text x="646" y="308" fill="#ffffff">$ heald context agents</text>
+    <text x="646" y="352" fill="#71717a">2/2 memory docs included</text>
+    <text x="646" y="400" fill="#d4d4d8">· chose-jwt.md</text>
+    <text x="646" y="434" fill="#d4d4d8">· postgres-over-mongo.md</text>
+    <text x="646" y="492" fill="#ffffff">zero re-explaining</text>
+  </g>
+  <text x="132" y="600" fill="#52525b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">single Rust binary · shared rules &amp; project memory</text>
+</svg>

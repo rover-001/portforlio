@@ -4,19 +4,21 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "lint": "eslint .",
-    "dev:bun": "bun run dev",
-    "build:bun": "bun run build",
-    "preview:bun": "bun run preview"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@fontsource/bricolage-grotesque": "^6.0.0",
+    "@fontsource/fraunces": "^6.0.0",
     "@fontsource/itim": "^5.2.5",
+    "@fontsource/jetbrains-mono": "^6.0.0",
+    "@fontsource/manrope": "^6.0.0",
     "@fontsource/mirza": "^5.2.5",
+    "@fontsource/plus-jakarta-sans": "^6.0.0",
     "@mui/material": "^7.3.7",
     "@react-spring/web": "^10.0.3",
     "framer-motion": "^12.25.0",
